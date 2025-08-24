@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #4b0082, #1e90ff);
+      color: white;
+    }
+
+    /* Perfect full-width blur image section */
+    .heading-area {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+    }
+
+    .heading-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background-image: url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1600&q=60');
+      background-size: cover;
+      background-position: center;
+      filter: blur(10px) brightness(0.6);
+      z-index: 0;
+    }
+
+    .heading-content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .heading-content h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .heading-content p {
+      font-size: 16px;
+      color: #f0f0f0;
+    }
+
+    /* Now form starts immediately after image */
+    .contact-container {
+      max-width: 600px;
+      margin: auto;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .contact-form {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      text-align: left;
+      color: #000;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border 0.3s;
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus {
+      border-color: #6a0dad;
+      outline: none;
+    }
+
+    button {
+      background-color: #6a0dad;
+      color: #fff;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #4b0082;
+    }
+
+    @media (max-width: 600px) {
+      .contact-form {
+        padding: 20px;
+      }
+
+      .input-group input,
+      .input-group textarea {
+        font-size: 14px;
+      }
+
+      button {
+        width: 100%;
+        padding: 14px;
+      }
+    }
+
+    .success-popup {
+      display: none;
+      position: fixed;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #4caf50;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      font-size: 16px;
+      z-index: 1000;
+      animation: fadeInOut 3s ease-in-out;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .error {
+      border-color: red !important;
+    }
+
+    .error-message {
+      color: red;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Section With Full-Width Blurred Image -->
+  <div class="heading-area">
+    <div class="heading-bg"></div>
+    <div class="heading-content">
+      <h2>Contact Us</h2>
+      <p>Got a question? We’d love to hear from you. Send us a message and we’ll respond as soon as possible.</p>
+    </div>
+  </div>
+
+  <!-- Contact Form -->
+  <section class="contact-container">
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="input-group">
+        <label for="name">Full Name </label>
+        <input type="text" id="name" name="name" placeholder="Your full name" />
+        <div id="nameError" class="error-message"></div>
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email Address </label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" />
+        <div id="emailError" class="error-message"></div>
+      </div>
+
+      <div class="input-group">
+        <label for="subject">Subject </label>
+        <input type="text" id="subject" name="subject" placeholder="Subject" />
+        <div id="subjectError" class="error-message"></div>
+      </div>
+
+      <div class="input-group">
+        <label for="message">Message </label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message..."></textarea>
+        <div id="messageError" class="error-message"></div>
+      </div>
+
+      <button type="submit">submit</button>
+    </form>
+  </section>
+
+  <div id="successMessage" class="success-popup">Form submitted successfully!</div>
+
+  <script>
+    const form = document.getElementById("contactForm");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      document.querySelectorAll(".error-message").forEach(el => el.textContent = "");
+      document.querySelectorAll(".input-group input, .input-group textarea").forEach(el => el.classList.remove("error"));
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      let hasError = false;
+
+      if (!name) {
+        showError("name", "Full name is required.");
+        hasError = true;
+      }
+
+      if (!email) {
+        showError("email", "Email is required.");
+        hasError = true;
+      } else if (!validateEmail(email)) {
+        showError("email", "Please enter a valid email.");
+        hasError = true;
+      }
+
+      if (!subject) {
+        showError("subject", "Subject is required.");
+        hasError = true;
+      }
+
+      if (!message) {
+        showError("message", "Message cannot be empty.");
+        hasError = true;
+      }
+
+      if (!hasError) {
+        const msg = document.getElementById("successMessage");
+        msg.style.display = "block";
+        setTimeout(() => {
+          msg.style.display = "none";
+        }, 3000);
+
+        form.reset();
+      }
+    });
+
+    function showError(field, message) {
+      const input = document.getElementById(field);
+      const errorDiv = document.getElementById(field + "Error");
+      input.classList.add("error");
+      errorDiv.textContent = message;
+    }
+
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email.toLowerCase());
+    }
+  </script>
+</body>
+</html>
